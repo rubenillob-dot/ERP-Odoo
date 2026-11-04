@@ -133,7 +133,7 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
 > * **Qué debe verse:** El escritorio de la máquina virtual de Windows 10/11 con una ventana de CMD abierta en la que se ejecute exitosamente un `ping <IP_Ubuntu>` con 0% de paquetes perdidos.  
 > * **Propósito:** Probar que ambas máquinas virtuales están en el mismo segmento de red local gracias al adaptador puente y pueden comunicarse sin bloqueos.  
 > 
-> ![Captura 4 - Conectividad desde Windows hacia Ubuntu](imagenes/captura04_ping_windows.png)
+> ![Captura 4 - Conectividad desde Windows hacia Ubuntu](imagenes/Captura4.png)
 
 ---
 
@@ -157,7 +157,7 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
 > * **Qué debe verse:** Dos ventanas: la ventana principal de configuración de PuTTY con la IP colocada, y al lado la ventana de la terminal de PuTTY con la sesión iniciada mostrando el prompt verde `alumno@ubuntu-server:~$`.  
 > * **Propósito:** Evidenciar el acceso por SSH utilizando el cliente gráfico PuTTY según las instrucciones.  
 > 
-> ![Captura 5 - Sesión PuTTY](imagenes/captura05_ssh_putty.png)
+> ![Captura 5 - Sesión PuTTY](imagenes/Captura5.png)
 
 ### 4.2. Conexión Vía Terminal (CMD / Símbolo del Sistema)
 
@@ -173,7 +173,7 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
 > * **Qué debe verse:** La ventana del Símbolo del Sistema (CMD) de Windows con el comando `ssh alumno@<IP>` ejecutado y la cabecera de bienvenida de Ubuntu Server 24 LTS, dejando ver el prompt `alumno@Ubuntu Server 24 LTS:~$`.  
 > * **Propósito:** Demostrar el dominio del cliente de línea de comandos OpenSSH de Windows.  
 > 
-> ![Captura 6 - Conexión SSH desde CMD](imagenes/captura06_ssh_cmd.png)
+> ![Captura 6 - Conexión SSH desde CMD](imagenes/Captura6.png)
 
 ---
 
@@ -198,7 +198,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > * **Qué debe verse:** La terminal ejecutando `sudo adduser odoo`, la asignación de contraseña `odoo` y la confirmación final de creación del home `/home/odoo`.  
 > * **Propósito:** Validar la creación del usuario del sistema con su correspondiente directorio de trabajo.  
 > 
-> ![Captura 7 - Creación del usuario odoo](imagenes/captura07_adduser_odoo.png)
+> ![Captura 7 - Creación del usuario odoo](imagenes/Captura7.png)
 
 ---
 
@@ -233,7 +233,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > * **Qué debe verse:** El usuario `odoo` ejecutando el comando `git clone ... --branch 17.0` y el progreso de descarga al 100%, seguido del comando `ls -la odoo` donde se vean carpetas como `addons/`, `odoo-bin`, `setup/`, etc.  
 > * **Propósito:** Demostrar que el código fuente oficial de la versión 17.0 fue clonado en la ruta correcta.  
 > 
-> ![Captura 8 - Clonación Odoo 17 Git](imagenes/captura08_git_clone_odoo.png)
+> ![Captura 8 - Clonación Odoo 17 Git](imagenes/Captura8.png)
 
 ---
 
@@ -261,7 +261,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > * **Qué debe verse:** La terminal ejecutando `python3 --version` (mostrando Python 3.12.x) y `pip3 --version`.  
 > * **Propósito:** Verificar el cumplimiento de los prerrequisitos de entorno de ejecución para Odoo 17.  
 > 
-> ![Captura 9 - Versión Python y PIP](imagenes/captura09_python_pip_version.png)
+> ![Captura 9 - Versión Python y PIP](imagenes/Captura9.png)
 
 ---
 
@@ -301,7 +301,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > * **Qué debe verse:** El cambio al usuario `postgres` (`sudo su - postgres`), la ejecución de `createuser --createdb --pwprompt odoo` solicitando la contraseña, y el retorno limpio a la terminal.  
 > * **Propósito:** Acreditar que el rol de base de datos para Odoo fue configurado con los permisos requeridos (`createdb`).  
 > 
-> ![Captura 10 - Creación de usuario PostgreSQL](imagenes/captura10_createuser_postgresql.png)
+> ![Captura 10 - Creación de usuario PostgreSQL](imagenes/Captura10.png)
 
 ---
 
@@ -319,7 +319,7 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 > * **Qué debe verse:** La salida del script `debinstall.sh` terminando de procesar e instalar las dependencias de paquetes Debian/Ubuntu sin errores fatales.  
 > * **Propósito:** Justificar la instalación integral de los paquetes base requeridos por Odoo.  
 > 
-> ![Captura 11 - Script debinstall.sh](imagenes/captura11_debinstall.png)
+> ![Captura 11 - Script debinstall.sh](imagenes/Captura11.png)
 
 ---
 
@@ -340,14 +340,14 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 > * **Qué debe verse:** La terminal con el comando `python3 odoo-bin --addons-path=addons` en ejecución y las líneas de log finales indicando `odoo.service.server: HTTP service (werkzeug) running on 0.0.0.0:8069`.  
 > * **Propósito:** Demostrar que el servidor Odoo levanta correctamente por primera vez.  
 > 
-> ![Captura 12 - Logs de inicio de Odoo](imagenes/captura12_arranque_odoo_consola.png)
+> ![Captura 12 - Logs de inicio de Odoo](imagenes/Captura12.png)
 
 4. **Acceso al Asistente Web de Configuración:**
    - Desde la máquina Windows (o desde el navegador del equipo anfitrión), abrir un navegador y acceder a:  
      `http://<IP_Servidor_Ubuntu>:8069`
    - Aparecerá la pantalla del asistente de creación de base de datos (*Database Creation Form*).
 5. **Rellenar los campos solicitados:**
-   - **Master Password:** Mantener la generada automáticamente por el sistema (¡copiarla y guardarla!).
+   - **Master Password:** Mantener la generada automáticamente por el sistema es esta : 7gxd-ucc5-3xry(¡copiarla y guardarla!).
    - **Database Name:** `test`
    - **Email:** `admin`
    - **Password:** `admin`
@@ -362,7 +362,7 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 > * **Qué debe verse:** El navegador web en `http://<IP_Ubuntu>:8069` con el formulario relleno exactamente con los valores requeridos (Base de datos: `test`, Email: `admin`, Demo data marcada).  
 > * **Propósito:** Comprobar la parametrización exacta exigida por el enunciado antes de crear la BD.  
 > 
-> ![Captura 13 - Asistente creación de BD](imagenes/captura13_creacion_bd_test.png)
+> ![Captura 13 - Asistente creación de BD](imagenes/Captura13.png)
 
 6. Al terminar la creación, Odoo redirigirá al catálogo principal de aplicaciones. Iniciar sesión si lo solicita con `admin` / `admin`.
 
@@ -370,7 +370,7 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 > * **Qué debe verse:** La pantalla principal de Odoo 17 en el navegador web con el menú de aplicaciones disponibles (Ventas, CRM, Facturación, Inventario, etc.) y en la esquina superior derecha el usuario `admin`.  
 > * **Propósito:** Confirmar que Odoo está completamente operativo y con la sesión iniciada.  
 > 
-> ![Captura 14 - Menú de aplicaciones Odoo](imagenes/captura14_panel_odoo_exito.png)
+> ![Captura 14 - Menú de aplicaciones Odoo](imagenes/Captura14.png)
 
 7. En la terminal donde dejamos ejecutando Odoo, pulsar **`Ctrl + C`** para detener temporalmente el proceso y continuar con los siguientes pasos.
 
@@ -412,7 +412,7 @@ Odoo requiere el motor `wkhtmltopdf` para renderizar informes, presupuestos y fa
 > * **Qué debe verse:** El navegador mostrando el documento PDF generado por Odoo (presupuesto con logotipo, líneas de producto, importes e IVA) o el visor de PDF integrado confirmando que `wkhtmltopdf` trabaja correctamente sin errores.  
 > * **Propósito:** Demostrar que el motor de generación de informes impresos y facturas en PDF está plenamente operativo.  
 > 
-> ![Captura 15 - Comprobación generación PDF](imagenes/captura15_informe_pdf_odoo.png)
+> ![Captura 15 - Comprobación generación PDF](imagenes/Captura15.png)
 
 7. Detener nuevamente Odoo en la terminal con **`Ctrl + C`**.
 
@@ -457,7 +457,7 @@ Al arrancar Odoo por primera vez y crear la base de datos, el sistema genera aut
 > * **Qué debe verse:** El editor `nano` mostrando el contenido del archivo `/home/odoo/conf/odoo-server.conf` donde se vean claramente las líneas de `addons_path`, `db_host = 127.0.0.1`, `db_port = 5432`, `db_user = odoo` y `db_password = odoo`.  
 > * **Propósito:** Demostrar que la configuración persistente del servidor y la autenticación con la BD están correctamente establecidas.  
 > 
-> ![Captura 16 - Configuración odoo-server.conf](imagenes/captura16_archivo_configuracion.png)
+> ![Captura 16 - Configuración odoo-server.conf](imagenes/Captura16.png)
 
 ---
 
@@ -522,7 +522,7 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
 > * **Qué debe verse:** La salida del comando `sudo systemctl status odoo.service` mostrando el estado en verde `active (running)`, el PID del proceso y la ruta del ejecutable.  
 > * **Propósito:** Demostrar la gestión correcta del ciclo de vida de Odoo a través del demonio systemd.  
 > 
-> ![Captura 17 - Estado del servicio systemd](imagenes/captura17_systemd_status.png)
+> ![Captura 17 - Estado del servicio systemd](imagenes/Captura17.png)
 
 ---
 
@@ -577,7 +577,7 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
 > * **Qué debe verse:** La consola interactiva de `psql` mostrando la ejecución del comando `\du` (con los roles `odoo` y `postgres`) y el comando `\l` listando la base de datos `test`.  
 > * **Propósito:** Demostrar la interacción administrativa directa con PostgreSQL desde la línea de comandos.  
 > 
-> ![Captura 18 - Sesión interactiva psql](imagenes/captura18_psql_roles_db.png)
+> ![Captura 18 - Sesión interactiva psql](imagenes/Captura18.png)
 
 ---
 
@@ -633,7 +633,7 @@ Por defecto, PostgreSQL sólo escucha en la interfaz local (`localhost` / `127.0
 > * **Qué debe verse:** El archivo `pg_hba.conf` en nano con la línea `host all all all scram-sha-256` añadida, junto con la salida de `systemctl restart postgresql.service`.  
 > * **Propósito:** Demostrar la apertura segura de conexiones remotas para clientes de administración externa.  
 > 
-> ![Captura 19 - Configuración de acceso remoto](imagenes/captura19_pghba_listen.png)
+> ![Captura 19 - Configuración de acceso remoto](imagenes/Captura19.png)
 
 ---
 
@@ -657,10 +657,7 @@ Por defecto, PostgreSQL sólo escucha en la interfaz local (`localhost` / `127.0
    - Confirmar que aparecen las **más de 360 tablas** (aproximadamente 366) creadas por los módulos de Odoo.
 
 > 📸 **[CAPTURA 20: CONEXIÓN EN PGADMIN CON SUPERUSUARIO `postgres`]**  
-> * **Qué debe verse:** La ventana completa de pgAdmin 4 en Windows, mostrando en el árbol izquierdo el servidor conectado, la base de datos `test` desplegada y la lista numerosa de tablas (`res_partner`, `sale_order`, `ir_model`, etc.).  
-> * **Propósito:** Probar la conexión gráfica exitosa como superusuario y la existencia de las tablas del ERP.  
-> 
-> ![Captura 20 - pgAdmin conexión superusuario](imagenes/captura20_pgadmin_postgres.png)
+> ![Captura 20 - pgAdmin conexión superusuario](imagenes/Captura20.png)
 
 ---
 
