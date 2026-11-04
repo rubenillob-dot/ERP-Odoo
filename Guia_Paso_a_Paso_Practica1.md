@@ -60,9 +60,6 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    - En *Avanzadas*, modo promiscuo: permitir todo o denegar (por defecto es suficiente).
 
 > 📸 **[CAPTURA 1: CONFIGURACIÓN HARDWARE Y RED EN VIRTUALBOX]**  
-> * **Qué debe verse:** La ventana de configuración de VirtualBox abierta, mostrando la sección **Sistema** (con 2048 MB de RAM y 2 CPUs) o la sección **Red** (con el "Adaptador puente" seleccionado).  
-> * **Propósito:** Demostrar que se han respetado con precisión los requisitos técnicos del hardware asignado a la máquina virtual.  
-> 
 > ![Captura 1 - Configuración VirtualBox](imagenes/Captura1.png)
 
 3. **Instalación del sistema operativo:**
@@ -84,9 +81,6 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    - Esperar a que finalice la instalación, seleccionar *Reiniciar ahora* y desmontar la ISO cuando lo solicite.
 
 > 📸 **[CAPTURA 2: ASISTENTE DE INSTALACIÓN - SELECCIÓN OPENSSH]**  
-> * **Qué debe verse:** La pantalla del instalador de Ubuntu Server en el paso de "SSH Configuration" donde se vea claramente marcada la opción `[X] Install OpenSSH server` con el nombre de usuario `alumno`.  
-> * **Propósito:** Acreditar que se activó el servicio SSH oficial durante el despliegue del sistema sin añadir servicios extras innecesarios.  
-> 
 > ![Captura 2 - Instalación OpenSSH](imagenes/Captura2.png)
 
 ---
@@ -107,9 +101,6 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
 4. **Anotar esta dirección IP**, ya que será la que utilizaremos durante el resto de la práctica para SSH, conexión web a Odoo y conexión a PostgreSQL desde Windows.
 
 > 📸 **[CAPTURA 3: COMPROBACIÓN DE LA IP MEDIANTE `ip a`]**  
-> * **Qué debe verse:** La consola de Ubuntu Server con el usuario `alumno@Ubuntu Server 24 LTS:~$`, habiendo ejecutado el comando `ip a` o `ip -br a`, donde se visualice con claridad la dirección IP asignada a la interfaz `enp0s3` junto al rango de máscara `/24`.  
-> * **Propósito:** Dejar constancia formal de la IP de la máquina para auditar que las conexiones posteriores apunten a este host.  
-> 
 > ![Captura 3 - Salida comando ip a](imagenes/Captura3.png)
 
 ---
@@ -130,9 +121,6 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    ```
 
 > 📸 **[CAPTURA 4: ESCRITORIO DE WINDOWS Y PING HACIA UBUNTU]**  
-> * **Qué debe verse:** El escritorio de la máquina virtual de Windows 10/11 con una ventana de CMD abierta en la que se ejecute exitosamente un `ping <IP_Ubuntu>` con 0% de paquetes perdidos.  
-> * **Propósito:** Probar que ambas máquinas virtuales están en el mismo segmento de red local gracias al adaptador puente y pueden comunicarse sin bloqueos.  
-> 
 > ![Captura 4 - Conectividad desde Windows hacia Ubuntu](imagenes/Captura4.png)
 
 ---
@@ -154,9 +142,6 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
    - Escribir la contraseña: `alumno`.
 
 > 📸 **[CAPTURA 5: CONEXIÓN SSH EXITOSA MEDIANTE PUTTY]**  
-> * **Qué debe verse:** Dos ventanas: la ventana principal de configuración de PuTTY con la IP colocada, y al lado la ventana de la terminal de PuTTY con la sesión iniciada mostrando el prompt verde `alumno@ubuntu-server:~$`.  
-> * **Propósito:** Evidenciar el acceso por SSH utilizando el cliente gráfico PuTTY según las instrucciones.  
-> 
 > ![Captura 5 - Sesión PuTTY](imagenes/Captura5.png)
 
 ### 4.2. Conexión Vía Terminal (CMD / Símbolo del Sistema)
@@ -170,9 +155,6 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
 4. Escribir la contraseña `alumno` y confirmar el acceso al sistema.
 
 > 📸 **[CAPTURA 6: CONEXIÓN SSH EXITOSA DESDE CMD DE WINDOWS]**  
-> * **Qué debe verse:** La ventana del Símbolo del Sistema (CMD) de Windows con el comando `ssh alumno@<IP>` ejecutado y la cabecera de bienvenida de Ubuntu Server 24 LTS, dejando ver el prompt `alumno@Ubuntu Server 24 LTS:~$`.  
-> * **Propósito:** Demostrar el dominio del cliente de línea de comandos OpenSSH de Windows.  
-> 
 > ![Captura 6 - Conexión SSH desde CMD](imagenes/Captura6.png)
 
 ---
@@ -195,9 +177,6 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 3. El resto de datos personales (Full Name, Room Number, etc.) se pueden dejar en blanco pulsando `Enter`. Al final pulsar `Y` para confirmar.
 
 > 📸 **[CAPTURA 7: CREACIÓN DEL USUARIO `odoo` EN EL SISTEMA]**  
-> * **Qué debe verse:** La terminal ejecutando `sudo adduser odoo`, la asignación de contraseña `odoo` y la confirmación final de creación del home `/home/odoo`.  
-> * **Propósito:** Validar la creación del usuario del sistema con su correspondiente directorio de trabajo.  
-> 
 > ![Captura 7 - Creación del usuario odoo](imagenes/Captura7.png)
 
 ---
@@ -230,9 +209,6 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
    ```
 
 > 📸 **[CAPTURA 8: DESCARGA DEL CÓDIGO FUENTE CON GIT]**  
-> * **Qué debe verse:** El usuario `odoo` ejecutando el comando `git clone ... --branch 17.0` y el progreso de descarga al 100%, seguido del comando `ls -la odoo` donde se vean carpetas como `addons/`, `odoo-bin`, `setup/`, etc.  
-> * **Propósito:** Demostrar que el código fuente oficial de la versión 17.0 fue clonado en la ruta correcta.  
-> 
 > ![Captura 8 - Clonación Odoo 17 Git](imagenes/Captura8.png)
 
 ---
@@ -258,9 +234,6 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
    ```
 
 > 📸 **[CAPTURA 9: VERIFICACIÓN DE VERSIONES DE PYTHON Y PIP]**  
-> * **Qué debe verse:** La terminal ejecutando `python3 --version` (mostrando Python 3.12.x) y `pip3 --version`.  
-> * **Propósito:** Verificar el cumplimiento de los prerrequisitos de entorno de ejecución para Odoo 17.  
-> 
 > ![Captura 9 - Versión Python y PIP](imagenes/Captura9.png)
 
 ---
@@ -298,9 +271,6 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > Y repetir el comando `createuser`.
 
 > 📸 **[CAPTURA 10: CREACIÓN DEL USUARIO DE BASE DE DATOS `odoo`]**  
-> * **Qué debe verse:** El cambio al usuario `postgres` (`sudo su - postgres`), la ejecución de `createuser --createdb --pwprompt odoo` solicitando la contraseña, y el retorno limpio a la terminal.  
-> * **Propósito:** Acreditar que el rol de base de datos para Odoo fue configurado con los permisos requeridos (`createdb`).  
-> 
 > ![Captura 10 - Creación de usuario PostgreSQL](imagenes/Captura10.png)
 
 ---
@@ -316,9 +286,6 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 2. Esperar a que el script actualice repositorios e instale todos los paquetes del sistema necesarios (como `libxml2-dev`, `libxslt1-dev`, `libldap2-dev`, `libsasl2-dev`, etc.).
 
 > 📸 **[CAPTURA 11: EJECUCIÓN DE `debinstall.sh`]**  
-> * **Qué debe verse:** La salida del script `debinstall.sh` terminando de procesar e instalar las dependencias de paquetes Debian/Ubuntu sin errores fatales.  
-> * **Propósito:** Justificar la instalación integral de los paquetes base requeridos por Odoo.  
-> 
 > ![Captura 11 - Script debinstall.sh](imagenes/Captura11.png)
 
 ---
@@ -337,9 +304,6 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 3. En la terminal se observarán los logs de inicio de Odoo indicando que el servidor HTTP está escuchando en `0.0.0.0:8069`.
 
 > 📸 **[CAPTURA 12: LOGS DE LA PRIMERA EJECUCIÓN DE ODOO EN CONSOLA]**  
-> * **Qué debe verse:** La terminal con el comando `python3 odoo-bin --addons-path=addons` en ejecución y las líneas de log finales indicando `odoo.service.server: HTTP service (werkzeug) running on 0.0.0.0:8069`.  
-> * **Propósito:** Demostrar que el servidor Odoo levanta correctamente por primera vez.  
-> 
 > ![Captura 12 - Logs de inicio de Odoo](imagenes/Captura12.png)
 
 4. **Acceso al Asistente Web de Configuración:**
@@ -359,17 +323,11 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
    *(El proceso tardará entre 1 y 3 minutos mientras Odoo crea la estructura en PostgreSQL).*
 
 > 📸 **[CAPTURA 13: FORMULARIO DE CREACIÓN DE BASE DE DATOS `test`]**  
-> * **Qué debe verse:** El navegador web en `http://<IP_Ubuntu>:8069` con el formulario relleno exactamente con los valores requeridos (Base de datos: `test`, Email: `admin`, Demo data marcada).  
-> * **Propósito:** Comprobar la parametrización exacta exigida por el enunciado antes de crear la BD.  
-> 
 > ![Captura 13 - Asistente creación de BD](imagenes/Captura13.png)
 
 6. Al terminar la creación, Odoo redirigirá al catálogo principal de aplicaciones. Iniciar sesión si lo solicita con `admin` / `admin`.
 
 > 📸 **[CAPTURA 14: INTERFAZ WEB DE ODOO TRAS EL PRIMER LOGIN]**  
-> * **Qué debe verse:** La pantalla principal de Odoo 17 en el navegador web con el menú de aplicaciones disponibles (Ventas, CRM, Facturación, Inventario, etc.) y en la esquina superior derecha el usuario `admin`.  
-> * **Propósito:** Confirmar que Odoo está completamente operativo y con la sesión iniciada.  
-> 
 > ![Captura 14 - Menú de aplicaciones Odoo](imagenes/Captura14.png)
 
 7. En la terminal donde dejamos ejecutando Odoo, pulsar **`Ctrl + C`** para detener temporalmente el proceso y continuar con los siguientes pasos.
@@ -409,9 +367,6 @@ Odoo requiere el motor `wkhtmltopdf` para renderizar informes, presupuestos y fa
    - Pulsar sobre el botón **Vista previa del cliente** (Customer Preview) o pulsar en la rueda de configuración / icono de impresora > **Presupuesto / Pedido** para generar y descargar el PDF.
 
 > 📸 **[CAPTURA 15: GENERACIÓN DE FACTURA / PRESUPUESTO EN PDF CON WKHTMLTOPDF]**  
-> * **Qué debe verse:** El navegador mostrando el documento PDF generado por Odoo (presupuesto con logotipo, líneas de producto, importes e IVA) o el visor de PDF integrado confirmando que `wkhtmltopdf` trabaja correctamente sin errores.  
-> * **Propósito:** Demostrar que el motor de generación de informes impresos y facturas en PDF está plenamente operativo.  
-> 
 > ![Captura 15 - Comprobación generación PDF](imagenes/Captura15.png)
 
 7. Detener nuevamente Odoo en la terminal con **`Ctrl + C`**.
@@ -454,9 +409,6 @@ Al arrancar Odoo por primera vez y crear la base de datos, el sistema genera aut
 6. Verificar que Odoo arranca normalmente sin quejarse de la conexión a la base de datos. Detenerlo con `Ctrl + C`.
 
 > 📸 **[CAPTURA 16: CONTENIDO DEL FICHERO `odoo-server.conf`]**  
-> * **Qué debe verse:** El editor `nano` mostrando el contenido del archivo `/home/odoo/conf/odoo-server.conf` donde se vean claramente las líneas de `addons_path`, `db_host = 127.0.0.1`, `db_port = 5432`, `db_user = odoo` y `db_password = odoo`.  
-> * **Propósito:** Demostrar que la configuración persistente del servidor y la autenticación con la BD están correctamente establecidas.  
-> 
 > ![Captura 16 - Configuración odoo-server.conf](imagenes/Captura16.png)
 
 ---
@@ -519,9 +471,6 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
    ```
 
 > 📸 **[CAPTURA 17: ESTADO ACTIVO DEL SERVICIO `odoo.service` EN SYSTEMD]**  
-> * **Qué debe verse:** La salida del comando `sudo systemctl status odoo.service` mostrando el estado en verde `active (running)`, el PID del proceso y la ruta del ejecutable.  
-> * **Propósito:** Demostrar la gestión correcta del ciclo de vida de Odoo a través del demonio systemd.  
-> 
 > ![Captura 17 - Estado del servicio systemd](imagenes/Captura17.png)
 
 ---
@@ -574,9 +523,6 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
    ```
 
 > 📸 **[CAPTURA 18: CONSULTA DE ROLES Y BASES DE DATOS EN `psql`]**  
-> * **Qué debe verse:** La consola interactiva de `psql` mostrando la ejecución del comando `\du` (con los roles `odoo` y `postgres`) y el comando `\l` listando la base de datos `test`.  
-> * **Propósito:** Demostrar la interacción administrativa directa con PostgreSQL desde la línea de comandos.  
-> 
 > ![Captura 18 - Sesión interactiva psql](imagenes/Captura18.png)
 
 ---
@@ -630,9 +576,6 @@ Por defecto, PostgreSQL sólo escucha en la interfaz local (`localhost` / `127.0
    ```
 
 > 📸 **[CAPTURA 19: CONFIGURACIÓN DE `postgresql.conf` Y `pg_hba.conf`]**  
-> * **Qué debe verse:** El archivo `pg_hba.conf` en nano con la línea `host all all all scram-sha-256` añadida, junto con la salida de `systemctl restart postgresql.service`.  
-> * **Propósito:** Demostrar la apertura segura de conexiones remotas para clientes de administración externa.  
-> 
 > ![Captura 19 - Configuración de acceso remoto](imagenes/Captura19.png)
 
 ---
@@ -679,10 +622,7 @@ Para no comprometer la seguridad del servidor utilizando siempre las credenciale
 5. Desplegar la conexión y comprobar que se tiene acceso a la base de datos `test` y a sus tablas correspondientes.
 
 > 📸 **[CAPTURA 21: CONEXIÓN EN PGADMIN CON USUARIO `odoo`]**  
-> * **Qué debe verse:** El panel de pgAdmin 4 mostrando ambos servidores registrados en la lista, con el servidor `Ubuntu Server - Usuario Odoo` conectado activamente y desplegando el esquema `public` de la base de datos `test`.  
-> * **Propósito:** Demostrar las buenas prácticas de administración limitando el acceso mediante el usuario de la aplicación.  
-> 
-> ![Captura 21 - pgAdmin conexión usuario odoo](imagenes/captura21_pgadmin_odoo.png)
+> ![Captura 21 - pgAdmin conexión usuario odoo](imagenes/Captura21.png)
 
 ---
 
