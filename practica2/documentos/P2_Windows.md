@@ -10,7 +10,7 @@
 | **Base de datos** | `taberna_moe` (sin datos de demostración, idioma `es_ES`, país `España`) |
 | **Credenciales de administrador** | `taverna@demoe.es` / `admin` |
 | **Herramientas cliente** | Python `3.12.10`, Playwright `1.65.2` (Chromium), Pillow `13.0.0`, PuTTY (`plink`) |
-| **Evidencias gráficas (`1920×1080`)** | `imagenes_p2/` (`01_crear_bd_taberna_moe.png` a `24_eventos_taberna.png`) |
+| **Evidencias gráficas (`1920×1080`)** | `../imagenes/` (`01_crear_bd_taberna_moe.png` a `24_eventos_taberna.png`) |
 
 ---
 
@@ -80,7 +80,7 @@ Desde `http://10.1.2.190:8069/web/database/manager` se abrió el asistente **Cre
 | **Country** | `Spain` (`es`) | Preselección de divisa `EUR`, zona horaria `Europe/Madrid` y paquete fiscal español. |
 | **Demo Data** | Desmarcado | Evita la inserción de registros ficticios de demostración. |
 
-![Creación de la base de datos taberna_moe sin datos de demostración](imagenes_p2/01_crear_bd_taberna_moe.png)
+![Creación de la base de datos taberna_moe sin datos de demostración](../imagenes/01_crear_bd_taberna_moe.png)
 
 Finalizada la inicialización, se inició sesión en `http://10.1.2.190:8069/web/login?db=taberna_moe` con `taverna@demoe.es` / `admin`.
 
@@ -90,11 +90,11 @@ Finalizada la inicialización, se inició sesión en `http://10.1.2.190:8069/web
 
 En el catálogo **Aplicaciones** se buscó **Facturación** (`account`) y se procedió a su activación. Este módulo constituye el núcleo financiero de Odoo Community y permite gestionar facturas de clientes, facturas de proveedores, impuestos, diarios y registro de pagos.
 
-![Búsqueda e instalación del módulo Facturación](imagenes_p2/02_instalar_facturacion.png)
+![Búsqueda e instalación del módulo Facturación](../imagenes/02_instalar_facturacion.png)
 
 Una vez completada la instalación, al filtrar en **Aplicaciones** por **Instalado**, se comprueba que Odoo ha resuelto automáticamente la arquitectura modular de dependencias: además de **Facturación** (`account`), ha quedado instalada la aplicación **Conversaciones** (`mail`, que aporta el *chatter*, seguimiento de auditoría y mensajería en todos los documentos), junto con el paquete técnico de localización fiscal española (`l10n_es`).
 
-![Módulos instalados tras activar Facturación: Facturación y Conversaciones](imagenes_p2/03_modulos_instalados_facturacion.png)
+![Módulos instalados tras activar Facturación: Facturación y Conversaciones](../imagenes/03_modulos_instalados_facturacion.png)
 
 ---
 
@@ -111,7 +111,7 @@ En **Ajustes > Opciones generales > Empresas > Actualizar información** (`res.c
 
 Esta configuración repercute de forma transversal en todo el ERP: cabeceras de facturas PDF, recibos simplificados del TPV y documentos comerciales de compra y venta.
 
-![Configuración de datos corporativos de La taberna de Moe](imagenes_p2/04_datos_empresa.png)
+![Configuración de datos corporativos de La taberna de Moe](../imagenes/04_datos_empresa.png)
 
 ---
 
@@ -126,7 +126,7 @@ En **Ajustes > Facturación / Contabilidad** se verificó el paquete contable y 
 
 > **Nota técnica sobre la nomenclatura fiscal (`l10n_es` en Odoo 17):** En la localización oficial española `España - PyMEs (2008)` de Odoo 17, el impuesto de IVA soportado en compras de bienes corrientes (identificador interno `P_IVA21_BC`, equivalente al clásico `21% G INC (Bienes)` de versiones anteriores) se etiqueta en interfaz como `21% G (Bienes)` con descripción `21% IVA (bienes corrientes)`, calculando igualmente el 21 % sobre la base imponible.
 
-![Configuración de localización fiscal España - PyMEs (2008) e impuestos por defecto](imagenes_p2/05_localizacion_fiscal.png)
+![Configuración de localización fiscal España - PyMEs (2008) e impuestos por defecto](../imagenes/05_localizacion_fiscal.png)
 
 ---
 
@@ -146,7 +146,7 @@ Barney vuelve a dejar su cuenta pendiente. Se emite y publica (`action_post`) la
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Cerveza Duff` | `1.000,00` | `0,50 €` | `21% G (Bienes)` | `500,00 €` | `105,00 €` | **`605,00 €`** | `Publicado` (Adeudado: `605,00 €`) |
 
-![Factura de cliente INV/2026/00001 a Barney Gumble pendiente de pago](imagenes_p2/06_factura_cliente_barney.png)
+![Factura de cliente INV/2026/00001 a Barney Gumble pendiente de pago](../imagenes/06_factura_cliente_barney.png)
 
 #### Factura de proveedor de `Cervezas Duff S.A.` (publicada y pagada)
 
@@ -158,7 +158,7 @@ Para garantizar el suministro continuo de cerveza, Moe abona al contado la factu
 
 > **Nota técnica (estado `PAGADA` en Odoo 17):** Por defecto, los diarios en Odoo 17 utilizan una cuenta transitoria de pagos pendientes que deja la factura en estado `EN PROCESO DE PAGO` hasta conciliar un extracto. Al configurar la cuenta `570001 Efectivo` directamente en la línea del método de pago saliente del diario `Efectivo` y ejecutar el asistente **Registrar pago**, el asiento contable se concilia de forma inmediata y la factura muestra la cinta verde **`PAGADA`**.
 
-![Factura de proveedor FACTU/2026/12/0001 pagada con cinta verde PAGADA](imagenes_p2/07_factura_proveedor_pagada.png)
+![Factura de proveedor FACTU/2026/12/0001 pagada con cinta verde PAGADA](../imagenes/07_factura_proveedor_pagada.png)
 
 ---
 
@@ -170,7 +170,7 @@ Para garantizar el suministro continuo de cerveza, Moe abona al contado la factu
 
 Desde **Aplicaciones** se localizó y activó el módulo **Empleados** (`hr`), que habilita el directorio de personal, los puestos de trabajo y la estructura departamental:
 
-![Búsqueda e instalación del módulo Empleados](imagenes_p2/08_instalar_empleados.png)
+![Búsqueda e instalación del módulo Empleados](../imagenes/08_instalar_empleados.png)
 
 ---
 
@@ -181,7 +181,7 @@ En **Empleados > Departamentos** (`hr.department`) se definieron los dos departa
 - **Administración:** encargado de la gestión contable, fiscal y financiera (agrupa al Administrador y a Waylon Smithers).
 - **Ventas:** encargado de la atención al público y servicio en barra (donde se integra Lurleen Lumpkin).
 
-![Vista Kanban de departamentos Administración y Ventas](imagenes_p2/09_departamentos.png)
+![Vista Kanban de departamentos Administración y Ventas](../imagenes/09_departamentos.png)
 
 ---
 
@@ -194,7 +194,7 @@ Se dieron de alta los puestos de trabajo (`Camarera` y `Contable`) y las fichas 
 | **Lurleen Lumpkin** | `Camarera` | `Ventas` | `lurleen@demoe.es` | Sin acceso ERP | `avatar_lurleen.png` |
 | **Waylon Smithers** | `Contable` | `Administración` | `smithers@demoe.es` | `smithers@demoe.es` | `avatar_smithers.png` |
 
-![Directorio de empleados creados con avatares y usuario vinculado](imagenes_p2/10_empleados_creados.png)
+![Directorio de empleados creados con avatares y usuario vinculado](../imagenes/10_empleados_creados.png)
 
 ---
 
@@ -206,7 +206,7 @@ Se dieron de alta los puestos de trabajo (`Camarera` y `Contable`) y las fichas 
 
 Desde **Aplicaciones** se buscó e instaló el módulo oficial **Compra** (`purchase`):
 
-![Búsqueda e instalación del módulo Compra](imagenes_p2/11_instalar_compra.png)
+![Búsqueda e instalación del módulo Compra](../imagenes/11_instalar_compra.png)
 
 ---
 
@@ -218,7 +218,7 @@ Se creó el nuevo producto **`Cerveza Duff 0.0`** (con foto `producto_cerveza_du
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`P00001`** (`SdP`) | `Cervezas Duff S.A.` | `Cerveza Duff 0.0` | `50,00` | `0,35 €` | `21% G (Bienes)` | `17,50 €` | `3,68 €` | **`21,18 €`** |
 
-![Solicitud de presupuesto P00001 en estado SdP](imagenes_p2/12_sdp_compra.png)
+![Solicitud de presupuesto P00001 en estado SdP](../imagenes/12_sdp_compra.png)
 
 ---
 
@@ -226,7 +226,7 @@ Se creó el nuevo producto **`Cerveza Duff 0.0`** (con foto `producto_cerveza_du
 
 Tras comprobar que las condiciones de precio y entrega son correctas, se pulsó **Confirmar pedido** (`button_confirm`). Odoo transicionó el documento **`P00001`** al estado **`Pedido de compra`**, registró la fecha de confirmación, dejó constancia en el *chatter* (`SdP → Pedido de compra`) y habilitó el botón **Crear factura** para la posterior recepción y contabilización de la factura del proveedor:
 
-![Pedido de compra P00001 confirmado](imagenes_p2/13_pedido_compra_confirmado.png)
+![Pedido de compra P00001 confirmado](../imagenes/13_pedido_compra_confirmado.png)
 
 ---
 
@@ -238,7 +238,7 @@ Tras comprobar que las condiciones de precio y entrega son correctas, se pulsó 
 
 Desde **Aplicaciones** se localizó y activó el módulo **Ventas** (`sale_management`):
 
-![Búsqueda e instalación del módulo Ventas](imagenes_p2/14_instalar_ventas.png)
+![Búsqueda e instalación del módulo Ventas](../imagenes/14_instalar_ventas.png)
 
 ---
 
@@ -250,7 +250,7 @@ En **Ventas > Pedidos > Presupuestos** se creó el presupuesto **`S00001`** para
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`S00001`** | `Barney Gumble` | `30 días` | `Cerveza Duff` | `22,00` | `1,00 €` | `21% G (Bienes)` | `22,00 €` | `4,62 €` | **`26,62 €`** |
 
-![Presupuesto de venta S00001 para Barney Gumble con pago a 30 días](imagenes_p2/15_presupuesto_venta_barney.png)
+![Presupuesto de venta S00001 para Barney Gumble con pago a 30 días](../imagenes/15_presupuesto_venta_barney.png)
 
 ---
 
@@ -262,7 +262,7 @@ Aceptado el presupuesto por el cliente, se ejecutó el flujo comercial completo:
 2. **Creación de factura desde el propio pedido** mediante el asistente `sale.advance.payment.inv` (factura regular sobre cantidades entregadas/pedidas).
 3. **Publicación de la factura** (`action_post`), generando **`INV/2026/00002`** por un importe total de **`26,62 €`** con vencimiento a `30 días`, enlace inteligente `Pedidos de venta: 1` y trazabilidad directa en el historial (`Este asiento contable ha sido creado de: S00001`).
 
-![Factura de venta INV/2026/00002 generada y publicada desde S00001](imagenes_p2/16_factura_venta_barney.png)
+![Factura de venta INV/2026/00002 generada y publicada desde S00001](../imagenes/16_factura_venta_barney.png)
 
 ---
 
@@ -274,7 +274,7 @@ Aceptado el presupuesto por el cliente, se ejecutó el flujo comercial completo:
 
 Desde **Aplicaciones** se buscó y activó **Punto de venta** (`point_of_sale`), el cual instala como dependencia técnica el núcleo de **Inventario** (`stock`) para el control de productos en tienda:
 
-![Búsqueda e instalación del módulo Punto de venta](imagenes_p2/17_instalar_tpv.png)
+![Búsqueda e instalación del módulo Punto de venta](../imagenes/17_instalar_tpv.png)
 
 ---
 
@@ -287,7 +287,7 @@ En **Punto de venta > Productos** se activó la casilla **`Disponible en TPV`** 
 | **Cerveza Duff** | Sí | `1,00 €` | `21% G (Bienes)` | **`1,21 €`** |
 | **Cerveza Duff 0.0** | Sí | `1,50 €` | `21% G (Bienes)` | **`1,82 €`** *(exacto `1,815 €`)* |
 
-![Catálogo de productos habilitados en Punto de venta](imagenes_p2/18_productos_tpv.png)
+![Catálogo de productos habilitados en Punto de venta](../imagenes/18_productos_tpv.png)
 
 ---
 
@@ -299,7 +299,7 @@ Desde el tablero de **Punto de venta** se inició una **Nueva sesión** (`POS/00
 - `3,00 × Cerveza Duff 0.0`: base `4,50 €` + IVA 21% `0,95 €` *(redondeo de `0,945 €`)* = **`5,45 €`**
 - **Total del pedido:** **`11,50 €`** (**Base imponible:** `9,50 €` | **Impuestos:** **`2,00 €`**)
 
-![Interfaz táctil del TPV con 5 Cerveza Duff y 3 Cerveza Duff 0.0 totalizando 11,50 €](imagenes_p2/19_sesion_tpv_pedido.png)
+![Interfaz táctil del TPV con 5 Cerveza Duff y 3 Cerveza Duff 0.0 totalizando 11,50 €](../imagenes/19_sesion_tpv_pedido.png)
 
 ---
 
@@ -307,7 +307,7 @@ Desde el tablero de **Punto de venta** se inició una **Nueva sesión** (`POS/00
 
 Se pulsó el botón **Pago**, se seleccionó el método **Efectivo** y se pulsó **Validar**. Odoo registró el pedido **`00001-001-0001`** y mostró la pantalla **`Pago exitoso`** junto al recibo simplificado personalizado con el logotipo de **La taberna de Moe**, los datos de contacto (`taverna@demoe.es`), el detalle de líneas, el cambio (`0,00 €`) y el cuadro de desglose fiscal (`21% | Importe 2,00 | Base 9,50 | Total 11,50`):
 
-![Pantalla Pago exitoso y recibo simplificado con el logotipo de La taberna de Moe](imagenes_p2/20_recibo_tpv.png)
+![Pantalla Pago exitoso y recibo simplificado con el logotipo de La taberna de Moe](../imagenes/20_recibo_tpv.png)
 
 Por último, se realizó el cierre ordenado de la sesión **`POS/00001`** declarando el efectivo real en caja (`11,50 €`) y ejecutando el control de cierre (`action_pos_session_closing_control`), verificando que su estado final pasó a **`closed`** con el asiento contable de caja generado sin descuadres.
 
@@ -327,7 +327,7 @@ Con el núcleo económico-comercial completamente informatizado, **La Taberna de
 
 Desde **Aplicaciones** se localizó y activó el módulo **Mantenimiento** (`maintenance`):
 
-![Búsqueda e instalación del módulo Mantenimiento](imagenes_p2/21_instalar_mantenimiento.png)
+![Búsqueda e instalación del módulo Mantenimiento](../imagenes/21_instalar_mantenimiento.png)
 
 #### Alta de los 3 equipos de la taberna (`maintenance.equipment`)
 
@@ -354,7 +354,7 @@ Se crearon las dos peticiones de mantenimiento en el tablero Kanban del módulo:
    - **Tipo:** Preventivo (`preventive`) | **Prioridad:** Media (2 estrellas) | **Estado:** **`Nueva solicitud`**
    - **Responsable:** `Waylon Smithers` | **Fecha programada:** a 7 días vista (`08/12/2026 11:00:00`) | **Duración estimada:** `1,5 h`
 
-![Tablero Kanban de peticiones de mantenimiento correctivo y preventivo](imagenes_p2/22_mantenimiento_taberna.png)
+![Tablero Kanban de peticiones de mantenimiento correctivo y preventivo](../imagenes/22_mantenimiento_taberna.png)
 
 ---
 
@@ -366,7 +366,7 @@ Se crearon las dos peticiones de mantenimiento en el tablero Kanban del módulo:
 
 Desde **Aplicaciones** se buscó e instaló el módulo oficial **Eventos** (`event`):
 
-![Búsqueda e instalación del módulo Eventos](imagenes_p2/23_instalar_eventos.png)
+![Búsqueda e instalación del módulo Eventos](../imagenes/23_instalar_eventos.png)
 
 #### Configuración del concierto, entradas y registro de asistentes
 
@@ -385,7 +385,7 @@ A continuación se registraron y confirmaron (`state = open`, etiqueta **`Inscri
 
 En la vista de asistentes del evento se verifican conjuntamente la ruta del evento (`Eventos / Noche de Música Country con Lurleen Lumpkin / Asistentes`), ambos inscritos confirmados y el descuento automático de plazas disponibles sobre el aforo total de 40 personas:
 
-![Asistentes registrados en el evento Noche de Música Country con Lurleen Lumpkin](imagenes_p2/24_eventos_taberna.png)
+![Asistentes registrados en el evento Noche de Música Country con Lurleen Lumpkin](../imagenes/24_eventos_taberna.png)
 
 ---
 

@@ -46,7 +46,7 @@ postgresql-client 16+257build1.1          install ok installed
 python3-pip       24.0+dfsg-1ubuntu1.3    install ok installed
 ```
 
-![Paquetes base y versiones](imagenes_p1/01_paquetes_versiones.png)
+![Paquetes base y versiones](../imagenes/ubuntu/01_paquetes_versiones.png)
 
 ---
 
@@ -81,7 +81,7 @@ odoo P 2026-12-01 -1 -1 -1 -1
 drwxr-x--- 2 odoo odoo 4096 dic  1 16:48 /home/odoo
 ```
 
-![Usuario de sistema odoo](imagenes_p1/02_usuario_odoo.png)
+![Usuario de sistema odoo](../imagenes/ubuntu/02_usuario_odoo.png)
 
 ---
 
@@ -114,7 +114,7 @@ origin	https://github.com/Odoo/odoo.git (fetch)
 origin	https://github.com/Odoo/odoo.git (push)
 ```
 
-![Clonación de Odoo 17](imagenes_p1/03_clonacion_odoo17.png)
+![Clonación de Odoo 17](../imagenes/ubuntu/03_clonacion_odoo17.png)
 
 ---
 
@@ -145,7 +145,7 @@ ALTER ROLE
  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
 ```
 
-![Rol odoo en PostgreSQL](imagenes_p1/04_rol_postgresql_odoo.png)
+![Rol odoo en PostgreSQL](../imagenes/ubuntu/04_rol_postgresql_odoo.png)
 
 ---
 
@@ -174,7 +174,7 @@ python3-reportlab 4.1.0-4
 python3-werkzeug  3.0.1-3ubuntu0.2
 ```
 
-![Dependencias de Odoo con debinstall.sh](imagenes_p1/05_debinstall_dependencias.png)
+![Dependencias de Odoo con debinstall.sh](../imagenes/ubuntu/05_debinstall_dependencias.png)
 
 ---
 
@@ -206,7 +206,7 @@ Configurando wkhtmltox (1:0.12.6.1-3.jammy) ...
 wkhtmltopdf 0.12.6.1 (with patched qt)
 ```
 
-![Instalación de wkhtmltopdf](imagenes_p1/06_wkhtmltopdf.png)
+![Instalación de wkhtmltopdf](../imagenes/ubuntu/06_wkhtmltopdf.png)
 
 ---
 
@@ -243,7 +243,7 @@ db_user = odoo
 db_password = odoo
 ```
 
-![Archivo odoo-server.conf](imagenes_p1/07_odoo_server_conf.png)
+![Archivo odoo-server.conf](../imagenes/ubuntu/07_odoo_server_conf.png)
 
 ---
 
@@ -332,7 +332,7 @@ sudo systemctl status odoo.service --no-pager
 2026-12-01 16:51:56,452 7559 INFO ? odoo.service.server: HTTP service (werkzeug) running on ubuntuserver24lts:8069
 ```
 
-![Servicio systemd odoo.service y log](imagenes_p1/08_odoo_systemd_service.png)
+![Servicio systemd odoo.service y log](../imagenes/ubuntu/08_odoo_systemd_service.png)
 
 ---
 
@@ -384,7 +384,7 @@ sudo systemctl restart odoo.service
   (1 row)
   ```
 
-![Acceso remoto PostgreSQL](imagenes_p1/09_postgresql_remoto.png)
+![Acceso remoto PostgreSQL](../imagenes/ubuntu/09_postgresql_remoto.png)
 
 ---
 
@@ -409,7 +409,7 @@ X-Content-Type-Options: nosniff
 Connection: close
 ```
 
-![Gestor de bases de datos de Odoo 17 en 10.1.2.190:8069](imagenes_p1/10_odoo_web_manager.png)
+![Gestor de bases de datos de Odoo 17 en 10.1.2.190:8069](../imagenes/ubuntu/10_odoo_web_manager.png)
 
 ### Notas para la parte cliente (opcional)
 

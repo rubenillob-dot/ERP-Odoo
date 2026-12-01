@@ -60,7 +60,7 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    - En *Avanzadas*, modo promiscuo: permitir todo o denegar (por defecto es suficiente).
 
 > 📸 **[CAPTURA 1: CONFIGURACIÓN HARDWARE Y RED EN VIRTUALBOX]**  
-> ![Captura 1 - Configuración VirtualBox](imagenes/Captura1.png)
+> ![Captura 1 - Configuración VirtualBox](../imagenes/guia/Captura01.png)
 
 3. **Instalación del sistema operativo:**
    - Iniciar la máquina virtual y cargar la imagen ISO de **Ubuntu Server 24.04 LTS**.
@@ -81,7 +81,7 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    - Esperar a que finalice la instalación, seleccionar *Reiniciar ahora* y desmontar la ISO cuando lo solicite.
 
 > 📸 **[CAPTURA 2: ASISTENTE DE INSTALACIÓN - SELECCIÓN OPENSSH]**  
-> ![Captura 2 - Instalación OpenSSH](imagenes/Captura2.png)
+> ![Captura 2 - Instalación OpenSSH](../imagenes/guia/Captura02.png)
 
 ---
 
@@ -101,7 +101,7 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
 4. **Anotar esta dirección IP**, ya que será la que utilizaremos durante el resto de la práctica para SSH, conexión web a Odoo y conexión a PostgreSQL desde Windows.
 
 > 📸 **[CAPTURA 3: COMPROBACIÓN DE LA IP MEDIANTE `ip a`]**  
-> ![Captura 3 - Salida comando ip a](imagenes/Captura3.png)
+> ![Captura 3 - Salida comando ip a](../imagenes/guia/Captura03.png)
 
 ---
 
@@ -121,7 +121,7 @@ Esta guía contiene la totalidad de los pasos necesarios, detallados comando por
    ```
 
 > 📸 **[CAPTURA 4: ESCRITORIO DE WINDOWS Y PING HACIA UBUNTU]**  
-> ![Captura 4 - Conectividad desde Windows hacia Ubuntu](imagenes/Captura4.png)
+> ![Captura 4 - Conectividad desde Windows hacia Ubuntu](../imagenes/guia/Captura04.png)
 
 ---
 
@@ -142,7 +142,7 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
    - Escribir la contraseña: `alumno`.
 
 > 📸 **[CAPTURA 5: CONEXIÓN SSH EXITOSA MEDIANTE PUTTY]**  
-> ![Captura 5 - Sesión PuTTY](imagenes/Captura5.png)
+> ![Captura 5 - Sesión PuTTY](../imagenes/guia/Captura05.png)
 
 ### 4.2. Conexión Vía Terminal (CMD / Símbolo del Sistema)
 
@@ -155,7 +155,7 @@ Debemos realizar la conexión remota desde la máquina Windows al servidor Ubunt
 4. Escribir la contraseña `alumno` y confirmar el acceso al sistema.
 
 > 📸 **[CAPTURA 6: CONEXIÓN SSH EXITOSA DESDE CMD DE WINDOWS]**  
-> ![Captura 6 - Conexión SSH desde CMD](imagenes/Captura6.png)
+> ![Captura 6 - Conexión SSH desde CMD](../imagenes/guia/Captura06.png)
 
 ---
 
@@ -177,7 +177,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 3. El resto de datos personales (Full Name, Room Number, etc.) se pueden dejar en blanco pulsando `Enter`. Al final pulsar `Y` para confirmar.
 
 > 📸 **[CAPTURA 7: CREACIÓN DEL USUARIO `odoo` EN EL SISTEMA]**  
-> ![Captura 7 - Creación del usuario odoo](imagenes/Captura7.png)
+> ![Captura 7 - Creación del usuario odoo](../imagenes/guia/Captura07.png)
 
 ---
 
@@ -209,7 +209,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
    ```
 
 > 📸 **[CAPTURA 8: DESCARGA DEL CÓDIGO FUENTE CON GIT]**  
-> ![Captura 8 - Clonación Odoo 17 Git](imagenes/Captura8.png)
+> ![Captura 8 - Clonación Odoo 17 Git](../imagenes/guia/Captura08.png)
 
 ---
 
@@ -234,7 +234,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
    ```
 
 > 📸 **[CAPTURA 9: VERIFICACIÓN DE VERSIONES DE PYTHON Y PIP]**  
-> ![Captura 9 - Versión Python y PIP](imagenes/Captura9.png)
+> ![Captura 9 - Versión Python y PIP](../imagenes/guia/Captura09.png)
 
 ---
 
@@ -271,7 +271,7 @@ Por seguridad y buenas prácticas, Odoo debe ejecutarse bajo un usuario de siste
 > Y repetir el comando `createuser`.
 
 > 📸 **[CAPTURA 10: CREACIÓN DEL USUARIO DE BASE DE DATOS `odoo`]**  
-> ![Captura 10 - Creación de usuario PostgreSQL](imagenes/Captura10.png)
+> ![Captura 10 - Creación de usuario PostgreSQL](../imagenes/guia/Captura10.png)
 
 ---
 
@@ -286,7 +286,7 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 2. Esperar a que el script actualice repositorios e instale todos los paquetes del sistema necesarios (como `libxml2-dev`, `libxslt1-dev`, `libldap2-dev`, `libsasl2-dev`, etc.).
 
 > 📸 **[CAPTURA 11: EJECUCIÓN DE `debinstall.sh`]**  
-> ![Captura 11 - Script debinstall.sh](imagenes/Captura11.png)
+> ![Captura 11 - Script debinstall.sh](../imagenes/guia/Captura11.png)
 
 ---
 
@@ -304,7 +304,7 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
 3. En la terminal se observarán los logs de inicio de Odoo indicando que el servidor HTTP está escuchando en `0.0.0.0:8069`.
 
 > 📸 **[CAPTURA 12: LOGS DE LA PRIMERA EJECUCIÓN DE ODOO EN CONSOLA]**  
-> ![Captura 12 - Logs de inicio de Odoo](imagenes/Captura12.png)
+> ![Captura 12 - Logs de inicio de Odoo](../imagenes/guia/Captura12.png)
 
 4. **Acceso al Asistente Web de Configuración:**
    - Desde la máquina Windows (o desde el navegador del equipo anfitrión), abrir un navegador y acceder a:  
@@ -323,12 +323,12 @@ Odoo incluye un script de instalación que resuelve todas las bibliotecas de sis
    *(El proceso tardará entre 1 y 3 minutos mientras Odoo crea la estructura en PostgreSQL).*
 
 > 📸 **[CAPTURA 13: FORMULARIO DE CREACIÓN DE BASE DE DATOS `test`]**  
-> ![Captura 13 - Asistente creación de BD](imagenes/Captura13.png)
+> ![Captura 13 - Asistente creación de BD](../imagenes/guia/Captura13.png)
 
 6. Al terminar la creación, Odoo redirigirá al catálogo principal de aplicaciones. Iniciar sesión si lo solicita con `admin` / `admin`.
 
 > 📸 **[CAPTURA 14: INTERFAZ WEB DE ODOO TRAS EL PRIMER LOGIN]**  
-> ![Captura 14 - Menú de aplicaciones Odoo](imagenes/Captura14.png)
+> ![Captura 14 - Menú de aplicaciones Odoo](../imagenes/guia/Captura14.png)
 
 7. En la terminal donde dejamos ejecutando Odoo, pulsar **`Ctrl + C`** para detener temporalmente el proceso y continuar con los siguientes pasos.
 
@@ -367,7 +367,7 @@ Odoo requiere el motor `wkhtmltopdf` para renderizar informes, presupuestos y fa
    - Pulsar sobre el botón **Vista previa del cliente** (Customer Preview) o pulsar en la rueda de configuración / icono de impresora > **Presupuesto / Pedido** para generar y descargar el PDF.
 
 > 📸 **[CAPTURA 15: GENERACIÓN DE FACTURA / PRESUPUESTO EN PDF CON WKHTMLTOPDF]**  
-> ![Captura 15 - Comprobación generación PDF](imagenes/Captura15.png)
+> ![Captura 15 - Comprobación generación PDF](../imagenes/guia/Captura15.png)
 
 7. Detener nuevamente Odoo en la terminal con **`Ctrl + C`**.
 
@@ -409,7 +409,7 @@ Al arrancar Odoo por primera vez y crear la base de datos, el sistema genera aut
 6. Verificar que Odoo arranca normalmente sin quejarse de la conexión a la base de datos. Detenerlo con `Ctrl + C`.
 
 > 📸 **[CAPTURA 16: CONTENIDO DEL FICHERO `odoo-server.conf`]**  
-> ![Captura 16 - Configuración odoo-server.conf](imagenes/Captura16.png)
+> ![Captura 16 - Configuración odoo-server.conf](../imagenes/guia/Captura16.png)
 
 ---
 
@@ -471,7 +471,7 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
    ```
 
 > 📸 **[CAPTURA 17: ESTADO ACTIVO DEL SERVICIO `odoo.service` EN SYSTEMD]**  
-> ![Captura 17 - Estado del servicio systemd](imagenes/Captura17.png)
+> ![Captura 17 - Estado del servicio systemd](../imagenes/guia/Captura17.png)
 
 ---
 
@@ -523,7 +523,7 @@ Para que Odoo se ejecute en segundo plano, se inicie automáticamente con el sis
    ```
 
 > 📸 **[CAPTURA 18: CONSULTA DE ROLES Y BASES DE DATOS EN `psql`]**  
-> ![Captura 18 - Sesión interactiva psql](imagenes/Captura18.png)
+> ![Captura 18 - Sesión interactiva psql](../imagenes/guia/Captura18.png)
 
 ---
 
@@ -576,7 +576,7 @@ Por defecto, PostgreSQL sólo escucha en la interfaz local (`localhost` / `127.0
    ```
 
 > 📸 **[CAPTURA 19: CONFIGURACIÓN DE `postgresql.conf` Y `pg_hba.conf`]**  
-> ![Captura 19 - Configuración de acceso remoto](imagenes/Captura19.png)
+> ![Captura 19 - Configuración de acceso remoto](../imagenes/guia/Captura19.png)
 
 ---
 
@@ -600,7 +600,7 @@ Por defecto, PostgreSQL sólo escucha en la interfaz local (`localhost` / `127.0
    - Confirmar que aparecen las **más de 360 tablas** (aproximadamente 366) creadas por los módulos de Odoo.
 
 > 📸 **[CAPTURA 20: CONEXIÓN EN PGADMIN CON SUPERUSUARIO `postgres`]**  
-> ![Captura 20 - pgAdmin conexión superusuario](imagenes/Captura20.png)
+> ![Captura 20 - pgAdmin conexión superusuario](../imagenes/guia/Captura20.png)
 
 ---
 
@@ -622,7 +622,7 @@ Para no comprometer la seguridad del servidor utilizando siempre las credenciale
 5. Desplegar la conexión y comprobar que se tiene acceso a la base de datos `test` y a sus tablas correspondientes.
 
 > 📸 **[CAPTURA 21: CONEXIÓN EN PGADMIN CON USUARIO `odoo`]**  
-> ![Captura 21 - pgAdmin conexión usuario odoo](imagenes/Captura21.png)
+> ![Captura 21 - pgAdmin conexión usuario odoo](../imagenes/guia/Captura21.png)
 
 ---
 

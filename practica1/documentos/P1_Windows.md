@@ -6,7 +6,7 @@
 | **Servidor destino** | `10.1.2.190` (`ubuntuserver24lts` — Ubuntu 24.04.5 LTS) |
 | **Servicios remotos verificados** | SSH (`22/TCP`), PostgreSQL 16.15 (`5432/TCP`), Odoo 17 (`8069/TCP`) |
 | **Herramientas cliente instaladas** | PuTTY `0.85` (64-bit), pgAdmin 4 `v9.19` (64-bit), Python `3.12.10`, Playwright `1.65.2` + Chromium `159` |
-| **Carpeta de capturas (`1920×1080`)** | `imagenes_p1/` |
+| **Carpeta de capturas (`1920×1080`)** | `../imagenes/windows/` |
 
 ---
 
@@ -173,7 +173,7 @@ python odoo_automatizacion.py
 
 Al abrir `http://10.1.2.190:8069`, el servidor redirigió automáticamente a `/web/login` debido a que la base de datos **`test`** ya se encontraba creada y operativa. Siguiendo el procedimiento establecido, el script accedió a `http://10.1.2.190:8069/web/database/manager` para verificar y capturar la existencia de la base de datos `test`:
 
-![Gestor de bases de datos Odoo 17 mostrando la BD test](imagenes_p1/01_crear_bd.png)
+![Gestor de bases de datos Odoo 17 mostrando la BD test](../imagenes/windows/01_crear_bd.png)
 
 *(Nota: el script `odoo_automatizacion.py` contempla igualmente el flujo completo del asistente inicial `/web/database/selector` con Database Name `test`, Email `admin`, Password `admin`, Phone Number vacío, Language `es_ES`, Country `es` y Demo Data marcado en caso de ejecutarse frente a una instancia recién desplegada).*
 
@@ -181,7 +181,7 @@ Al abrir `http://10.1.2.190:8069`, el servidor redirigió automáticamente a `/w
 
 A continuación se inició sesión en `/web/login` con las credenciales `admin` / `admin` y se accedió al catálogo de **Aplicaciones**, confirmando que la interfaz web responde correctamente en español y que el módulo **Ventas** (*De presupuestos a facturas*) ya se encuentra activado:
 
-![Catálogo de Aplicaciones de Odoo 17](imagenes_p1/02_catalogo_apps.png)
+![Catálogo de Aplicaciones de Odoo 17](../imagenes/windows/02_catalogo_apps.png)
 
 ### 4.3. Comprobación del módulo Ventas y prueba de `wkhtmltopdf` (Vista previa y PDF)
 
@@ -194,7 +194,7 @@ Desde el módulo **Ventas** se abrió el pedido de venta de demostración **`S00
    - Cabecera y metadatos verificados: `%PDF-1.7`, `/Producer (Odoo)`, `/Creator (Odoo)` — confirmando el funcionamiento correcto de `wkhtmltopdf 0.12.6.1 (with patched qt)`.
 2. **Vista previa del portal de clientes:** pulsación del botón **Vista previa** del pedido `S00007` (`/my/orders/7`), mostrando el desglose completo de productos, impuestos, totales y el documento PDF adjunto:
 
-![Vista previa y prueba de informe PDF en Ventas de Odoo 17](imagenes_p1/03_prueba_pdf.png)
+![Vista previa y prueba de informe PDF en Ventas de Odoo 17](../imagenes/windows/03_prueba_pdf.png)
 
 ---
 
@@ -217,25 +217,25 @@ Se inicializó la base de datos local de configuración de pgAdmin 4 en modo esc
 
 Se estableció conexión con el perfil **`Odoo17 Ubuntu (postgres)`** y se desplegó en el *Object Explorer* la ruta `Databases (2) -> test -> Schemas (1) -> public -> Tables (364)`, visualizando las **364 tablas** del esquema `public` de Odoo (cuyo propietario es el rol `odoo`, tales como `account_account`, `account_journal`, `res_partner`, `sale_order`, etc.):
 
-![pgAdmin 4 conectado como postgres mostrando las 364 tablas de la base de datos test](imagenes_p1/04_pgadmin_postgres.png)
+![pgAdmin 4 conectado como postgres mostrando las 364 tablas de la base de datos test](../imagenes/windows/04_pgadmin_postgres.png)
 
 ### 5.2. Conexión 2: usuario `odoo`
 
 Se estableció conexión con el perfil **`Odoo17 Ubuntu (odoo)`** contra `10.1.2.190:5432` (Maintenance database `postgres`), verificando el acceso remoto del rol `odoo`, la presencia de ambos servidores configurados bajo `Servers (2)` y el listado de bases de datos (`postgres` propiedad de `postgres` y `test` propiedad de `odoo`):
 
-![pgAdmin 4 conectado como usuario odoo mostrando las bases de datos remotas](imagenes_p1/05_pgadmin_odoo.png)
+![pgAdmin 4 conectado como usuario odoo mostrando las bases de datos remotas](../imagenes/windows/05_pgadmin_odoo.png)
 
 ---
 
 ## 6. Resumen de entregables generados
 
 - **Informe técnico:** `P1_Windows.md`
-- **Script de automatización Odoo 17:** `odoo_automatizacion.py`
-- **Evidencia de consola SSH (CMD):** `evidencia_ssh_cmd.txt`
-- **Evidencia PDF generada por `wkhtmltopdf`:** `presupuesto_demo.pdf` (`518.902 bytes`)
-- **Capturas PNG reales (`1920×1080`) en `imagenes_p1/`:**
-  - `imagenes_p1/01_crear_bd.png` (`1920×1080`)
-  - `imagenes_p1/02_catalogo_apps.png` (`1920×1080`)
-  - `imagenes_p1/03_prueba_pdf.png` (`1920×1080`)
-  - `imagenes_p1/04_pgadmin_postgres.png` (`1920×1080`)
-  - `imagenes_p1/05_pgadmin_odoo.png` (`1920×1080`)
+- **Script de automatización Odoo 17:** [`../scripts/odoo_automatizacion.py`](../scripts/odoo_automatizacion.py)
+- **Evidencia de consola SSH (CMD):** [`../evidencias/evidencia_ssh_cmd.txt`](../evidencias/evidencia_ssh_cmd.txt)
+- **Evidencia PDF generada por `wkhtmltopdf`:** [`../evidencias/presupuesto_demo.pdf`](../evidencias/presupuesto_demo.pdf) (`518.902 bytes`)
+- **Capturas PNG reales (`1920×1080`) en `../imagenes/windows/`:**
+  - `../imagenes/windows/01_crear_bd.png` (`1920×1080`)
+  - `../imagenes/windows/02_catalogo_apps.png` (`1920×1080`)
+  - `../imagenes/windows/03_prueba_pdf.png` (`1920×1080`)
+  - `../imagenes/windows/04_pgadmin_postgres.png` (`1920×1080`)
+  - `../imagenes/windows/05_pgadmin_odoo.png` (`1920×1080`)

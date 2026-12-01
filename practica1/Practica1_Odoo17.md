@@ -25,7 +25,7 @@ Informe técnico completo del despliegue de **Odoo 17** desde código fuente sob
 | **Generador de informes PDF** | `wkhtmltopdf 0.12.6.1 (with patched qt)` (`/usr/local/bin/wkhtmltopdf`) |
 | **Equipo cliente** | Microsoft Windows 10 Enterprise LTSC (`10.0.17763`, 64 bits) |
 | **Herramientas cliente** | PuTTY `0.85` (64-bit), pgAdmin 4 `v9.19` (64-bit), Python `3.12.10`, Playwright `1.65.2` + Chromium `159` |
-| **Carpeta de capturas** | `imagenes_p1/` |
+| **Carpeta de capturas** | `imagenes/ubuntu/` y `imagenes/windows/` |
 
 ---
 
@@ -63,7 +63,7 @@ postgresql-client 16+257build1.1          install ok installed
 python3-pip       24.0+dfsg-1ubuntu1.3    install ok installed
 ```
 
-![Paquetes base y versiones](imagenes_p1/01_paquetes_versiones.png)
+![Paquetes base y versiones](imagenes/ubuntu/01_paquetes_versiones.png)
 
 ### 1.2. Creación del usuario de sistema `odoo`
 
@@ -96,7 +96,7 @@ odoo P 2026-12-01 -1 -1 -1 -1
 drwxr-x--- 2 odoo odoo 4096 dic  1 16:48 /home/odoo
 ```
 
-![Usuario de sistema odoo](imagenes_p1/02_usuario_odoo.png)
+![Usuario de sistema odoo](imagenes/ubuntu/02_usuario_odoo.png)
 
 ### 1.3. Clonación de Odoo 17 en `/home/odoo/odoo`
 
@@ -127,7 +127,7 @@ origin	https://github.com/Odoo/odoo.git (fetch)
 origin	https://github.com/Odoo/odoo.git (push)
 ```
 
-![Clonación de Odoo 17](imagenes_p1/03_clonacion_odoo17.png)
+![Clonación de Odoo 17](imagenes/ubuntu/03_clonacion_odoo17.png)
 
 ### 1.4. Creación del rol `odoo` en PostgreSQL
 
@@ -156,7 +156,7 @@ ALTER ROLE
  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
 ```
 
-![Rol odoo en PostgreSQL](imagenes_p1/04_rol_postgresql_odoo.png)
+![Rol odoo en PostgreSQL](imagenes/ubuntu/04_rol_postgresql_odoo.png)
 
 ### 1.5. Instalación de dependencias mediante `debinstall.sh`
 
@@ -183,7 +183,7 @@ python3-reportlab 4.1.0-4
 python3-werkzeug  3.0.1-3ubuntu0.2
 ```
 
-![Dependencias de Odoo con debinstall.sh](imagenes_p1/05_debinstall_dependencias.png)
+![Dependencias de Odoo con debinstall.sh](imagenes/ubuntu/05_debinstall_dependencias.png)
 
 ### 1.6. Descarga e instalación de `wkhtmltopdf` 0.12.6
 
@@ -213,7 +213,7 @@ Configurando wkhtmltox (1:0.12.6.1-3.jammy) ...
 wkhtmltopdf 0.12.6.1 (with patched qt)
 ```
 
-![Instalación de wkhtmltopdf](imagenes_p1/06_wkhtmltopdf.png)
+![Instalación de wkhtmltopdf](imagenes/ubuntu/06_wkhtmltopdf.png)
 
 ### 1.7. Configuración de `/home/odoo/conf/odoo-server.conf`
 
@@ -248,7 +248,7 @@ db_user = odoo
 db_password = odoo
 ```
 
-![Archivo odoo-server.conf](imagenes_p1/07_odoo_server_conf.png)
+![Archivo odoo-server.conf](imagenes/ubuntu/07_odoo_server_conf.png)
 
 ---
 
@@ -339,7 +339,7 @@ sudo systemctl status odoo.service --no-pager
 2026-12-01 16:51:56,452 7559 INFO ? odoo.service.server: HTTP service (werkzeug) running on ubuntuserver24lts:8069
 ```
 
-![Servicio systemd odoo.service y log](imagenes_p1/08_odoo_systemd_service.png)
+![Servicio systemd odoo.service y log](imagenes/ubuntu/08_odoo_systemd_service.png)
 
 ### 2.2. Verificación del acceso web a Odoo 17 (`10.1.2.190:8069`)
 
@@ -362,7 +362,7 @@ X-Content-Type-Options: nosniff
 Connection: close
 ```
 
-![Gestor de bases de datos de Odoo 17 en 10.1.2.190:8069](imagenes_p1/10_odoo_web_manager.png)
+![Gestor de bases de datos de Odoo 17 en 10.1.2.190:8069](imagenes/ubuntu/10_odoo_web_manager.png)
 
 ---
 
@@ -414,7 +414,7 @@ sudo systemctl restart odoo.service
   (1 row)
   ```
 
-![Acceso remoto PostgreSQL](imagenes_p1/09_postgresql_remoto.png)
+![Acceso remoto PostgreSQL](imagenes/ubuntu/09_postgresql_remoto.png)
 
 ---
 
@@ -565,13 +565,13 @@ python odoo_automatizacion.py
 
 Al abrir `http://10.1.2.190:8069`, el servidor redirigió automáticamente a `/web/login` al encontrarse ya creada y operativa la base de datos **`test`**. El script accedió a `http://10.1.2.190:8069/web/database/manager` para verificar y capturar su estado (contemplando también el flujo de creación inicial con `test`, `admin`/`admin`, idioma `es_ES`, país `es` y datos de demostración):
 
-![Gestor de bases de datos Odoo 17 mostrando la BD test](imagenes_p1/01_crear_bd.png)
+![Gestor de bases de datos Odoo 17 mostrando la BD test](imagenes/windows/01_crear_bd.png)
 
 #### Inicio de sesión y catálogo de Aplicaciones
 
 Se inició sesión en `/web/login` con `admin` / `admin` y se comprobó el catálogo de **Aplicaciones**, confirmando la interfaz en español y la activación del módulo **Ventas** (*De presupuestos a facturas*):
 
-![Catálogo de Aplicaciones de Odoo 17](imagenes_p1/02_catalogo_apps.png)
+![Catálogo de Aplicaciones de Odoo 17](imagenes/windows/02_catalogo_apps.png)
 
 #### Prueba de generación de PDF con `wkhtmltopdf` y vista previa en Ventas
 
@@ -580,11 +580,11 @@ Dentro del módulo **Ventas** se abrió el pedido de demostración **`S00007`** 
 1. **Generación directa de informe PDF con `wkhtmltopdf`:** petición autenticada a `http://10.1.2.190:8069/report/pdf/sale.report_saleorder/7`:
    - Código HTTP: `200 OK`
    - `Content-Type`: `application/pdf`
-   - Tamaño generado: `518.902 bytes` (conservado en `presupuesto_demo.pdf`)
+   - Tamaño generado: `518.902 bytes` (conservado en `evidencias/presupuesto_demo.pdf`)
    - Cabecera y metadatos verificados: `%PDF-1.7`, `/Producer (Odoo)`, `/Creator (Odoo)`, confirmando el funcionamiento correcto de `wkhtmltopdf 0.12.6.1 (with patched qt)`.
 2. **Vista previa del portal de clientes:** apertura de **Vista previa** en el pedido `S00007` (`/my/orders/7`), mostrando el desglose completo de productos, impuestos, totales y el documento PDF renderizado:
 
-![Vista previa y prueba de informe PDF en Ventas de Odoo 17](imagenes_p1/03_prueba_pdf.png)
+![Vista previa y prueba de informe PDF en Ventas de Odoo 17](imagenes/windows/03_prueba_pdf.png)
 
 ### 4.5. Conexiones remotas a PostgreSQL 16 desde pgAdmin 4
 
@@ -605,37 +605,37 @@ Se inicializó la base de datos local de configuración de pgAdmin 4 (`%APPDATA%
 
 Con el perfil **`Odoo17 Ubuntu (postgres)`** se desplegó en el *Object Explorer* la ruta `Databases (2) -> test -> Schemas (1) -> public -> Tables (364)`, visualizando las **364 tablas** del esquema `public` de Odoo (propiedad del rol `odoo`, como `account_account`, `account_journal`, `res_partner` o `sale_order`):
 
-![pgAdmin 4 conectado como postgres mostrando las 364 tablas de la base de datos test](imagenes_p1/04_pgadmin_postgres.png)
+![pgAdmin 4 conectado como postgres mostrando las 364 tablas de la base de datos test](imagenes/windows/04_pgadmin_postgres.png)
 
 #### Conexión 2: usuario `odoo`
 
 Con el perfil **`Odoo17 Ubuntu (odoo)`** se comprobó el acceso remoto del rol `odoo` contra `10.1.2.190:5432` (Maintenance database `postgres`), verificando ambos perfiles bajo `Servers (2)` y el listado de bases de datos (`postgres` propiedad de `postgres` y `test` propiedad de `odoo`):
 
-![pgAdmin 4 conectado como usuario odoo mostrando las bases de datos remotas](imagenes_p1/05_pgadmin_odoo.png)
+![pgAdmin 4 conectado como usuario odoo mostrando las bases de datos remotas](imagenes/windows/05_pgadmin_odoo.png)
 
 ---
 
 ## 5. Resumen de evidencias generadas
 
 - **Informe técnico unificado:** `Practica1_Odoo17.md`
-- **Script de automatización Odoo 17:** `odoo_automatizacion.py`
-- **Evidencia de consola SSH (CMD):** `evidencia_ssh_cmd.txt`
-- **Evidencia PDF generada por `wkhtmltopdf`:** `presupuesto_demo.pdf` (`518.902 bytes`)
-- **Capturas verificadas en `imagenes_p1/` (15 archivos PNG):**
+- **Script de automatización Odoo 17:** [`scripts/odoo_automatizacion.py`](scripts/odoo_automatizacion.py)
+- **Evidencia de consola SSH (CMD):** [`evidencias/evidencia_ssh_cmd.txt`](evidencias/evidencia_ssh_cmd.txt)
+- **Evidencia PDF generada por `wkhtmltopdf`:** [`evidencias/presupuesto_demo.pdf`](evidencias/presupuesto_demo.pdf) (`518.902 bytes`)
+- **Capturas verificadas en `imagenes/` (15 archivos PNG):**
   - Servidor Ubuntu Server:
-    - `imagenes_p1/01_paquetes_versiones.png`
-    - `imagenes_p1/02_usuario_odoo.png`
-    - `imagenes_p1/03_clonacion_odoo17.png`
-    - `imagenes_p1/04_rol_postgresql_odoo.png`
-    - `imagenes_p1/05_debinstall_dependencias.png`
-    - `imagenes_p1/06_wkhtmltopdf.png`
-    - `imagenes_p1/07_odoo_server_conf.png`
-    - `imagenes_p1/08_odoo_systemd_service.png`
-    - `imagenes_p1/09_postgresql_remoto.png`
-    - `imagenes_p1/10_odoo_web_manager.png`
+    - `imagenes/ubuntu/01_paquetes_versiones.png`
+    - `imagenes/ubuntu/02_usuario_odoo.png`
+    - `imagenes/ubuntu/03_clonacion_odoo17.png`
+    - `imagenes/ubuntu/04_rol_postgresql_odoo.png`
+    - `imagenes/ubuntu/05_debinstall_dependencias.png`
+    - `imagenes/ubuntu/06_wkhtmltopdf.png`
+    - `imagenes/ubuntu/07_odoo_server_conf.png`
+    - `imagenes/ubuntu/08_odoo_systemd_service.png`
+    - `imagenes/ubuntu/09_postgresql_remoto.png`
+    - `imagenes/ubuntu/10_odoo_web_manager.png`
   - Cliente Windows 10 (`1920×1080`):
-    - `imagenes_p1/01_crear_bd.png`
-    - `imagenes_p1/02_catalogo_apps.png`
-    - `imagenes_p1/03_prueba_pdf.png`
-    - `imagenes_p1/04_pgadmin_postgres.png`
-    - `imagenes_p1/05_pgadmin_odoo.png`
+    - `imagenes/windows/01_crear_bd.png`
+    - `imagenes/windows/02_catalogo_apps.png`
+    - `imagenes/windows/03_prueba_pdf.png`
+    - `imagenes/windows/04_pgadmin_postgres.png`
+    - `imagenes/windows/05_pgadmin_odoo.png`

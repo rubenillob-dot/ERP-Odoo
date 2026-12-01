@@ -198,7 +198,7 @@ Comprobaciones adicionales realizadas:
 
 #### Captura de consola
 
-![Copia de seguridad de Odoo por consola](imagenes_p2/25_backup_consola.png)
+![Copia de seguridad de Odoo por consola](../imagenes/25_backup_consola.png)
 
 ---
 
