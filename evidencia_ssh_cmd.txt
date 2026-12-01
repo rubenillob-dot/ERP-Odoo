@@ -1,0 +1,55 @@
+﻿7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                8Microsoft Windows [VersiÃ³n 10.0.17763.316]
+(c) 2018 Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\alumno\practica1>ssh alumno@10.1.2.190
+]0;C:\Windows\system32\cmd.exe - ssh  alumno@10.1.2.190\alumno@10.1.2.190's password: 
+]0;OpenSSH SSH client\Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.8.0-151-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of mar 01 dic 2026 17:13:58 UTC
+
+  System load:             0.03
+  Usage of /:              17.4% of 53.01GB
+  Memory usage:            16%
+  Swap usage:              0%
+  Processes:               163
+  Users logged in:         1
+  IPv4 address for enp0s3: 10.0.2.15
+  IPv6 address for enp0s3: fd17:625c:f037:2:a00:27ff:fe85:8b43
+
+
+El mantenimiento de seguridad expandido para Applications estÃ¡ desactivado
+
+Se pueden aplicar 35 actualizaciones de forma inmediata.
+Para ver estas actualizaciones adicionales, ejecute: apt list --upgradable
+
+2 actualizaciones de seguridad adicionales se pueden aplicar con ESM Apps.
+Aprenda mÃ¡s sobre cÃ³mo activar el servicio ESM Apps at https://ubuntu.com/esm
+
+New release '26.04.1 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+
+Last login: Tue Dec  1 16:20:15 2026 from 10.1.1.202
+alumno@ubuntuserver24lts:~$ whoami && hostname && lsb_release -ds && ip -4 -b<whoami && hostname && lsb_release -ds && ip -4 -br                          addr && systemctl is-acti<release -ds && ip -4 -br addr && systemctl is-activ                         e odoo postgresql && wkht<dr && systemctl is-active odoo postgresql && wkhtml                         topdf --version
+
+alumno
+ubuntuserver24lts
+No LSB modules are available.
+Ubuntu 24.04.5 LTS
+lo               UNKNOWN        127.0.0.1/8 
+enp0s3           UP             10.0.2.15/24 metric 100 
+enp0s8           UP             10.1.2.190/16 metric 100 
+active
+active
+wkhtmltopdf 0.12.6.1 (with patched qt)
+alumno@ubuntuserver24lts:~$ 
+alumno@ubuntuserver24lts:~$ exit
+logout
+
+Connection to 10.1.2.190 closed.
+]0;C:\Windows\system32\cmd.exe\
+C:\Users\alumno\practica1>
