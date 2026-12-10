@@ -16,12 +16,18 @@ ERP-Odoo/
 │       ├── ubuntu/                         # Capturas del servidor Ubuntu (10 PNG)
 │       ├── windows/                        # Capturas del cliente Windows (5 PNG)
 │       └── guia/                           # Capturas de la guía paso a paso (21 PNG)
-└── practica2/                              # Práctica 2: Implantación de Odoo 17 (La Taberna de Moe)
-    ├── Practica2_TabernaDeMoe.md           # Informe técnico unificado
-    ├── UT03_Practica2_Ruben_Barrado.pdf    # Memoria final entregable en PDF
-    ├── documentos/                         # Informes parciales (Ubuntu y Windows)
-    ├── backups/                            # Volcado SQL y configuración/filestore
-    └── imagenes/                           # Capturas de la implantación y backup (25 PNG)
+├── practica2/                              # Práctica 2: Implantación de Odoo 17 (La Taberna de Moe)
+│   ├── Practica2_TabernaDeMoe.md           # Informe técnico unificado
+│   ├── UT03_Practica2_Ruben_Barrado.pdf    # Memoria final entregable en PDF
+│   ├── documentos/                         # Informes parciales (Ubuntu y Windows)
+│   ├── backups/                            # Volcado SQL y configuración/filestore
+│   └── imagenes/                           # Capturas de la implantación y backup (25 PNG)
+└── practica3/                              # Práctica 3: Entorno de desarrollo y módulo Autoescuela
+    ├── Practica3_Autoescuela.md            # Informe técnico unificado
+    ├── UT03_Practica3_Ruben_Barrado.pdf    # Memoria final entregable en PDF
+    ├── P3_Ubuntu.md                        # Informe parcial del servidor Ubuntu
+    ├── P3_Windows.md                       # Informe parcial del cliente Windows
+    └── imagenes_p3/                        # Capturas del entorno y módulo autoescuela (12 PNG)
 ```
 
 ---
@@ -60,3 +66,18 @@ ERP-Odoo/
 - [`practica2/backups/taberna_moe_backup.sql`](practica2/backups/taberna_moe_backup.sql): Volcado lógico SQL de la base de datos `taberna_moe` generado con `pg_dump`.
 - [`practica2/backups/odoo_config_y_datos.tar.gz`](practica2/backups/odoo_config_y_datos.tar.gz): Archivo comprimido con la configuración (`/home/odoo/conf/odoo-server.conf`), *filestore*, sesiones y directorio de *addons*.
 - [`practica2/imagenes/`](practica2/imagenes/): Capturas verificadas de toda la práctica (`01_crear_bd_taberna_moe.png` a `25_backup_consola.png`).
+
+---
+
+## Práctica 3 — Entorno de desarrollo y primer módulo Odoo: «Autoescuela»
+
+### Documentación principal y entrega
+- [`practica3/Practica3_Autoescuela.md`](practica3/Practica3_Autoescuela.md): Memoria técnica unificada del entorno de desarrollo y del módulo personalizado `autoescuela` (preparación de Ubuntu Server y `python3-openpyxl`, conexión Remote-SSH con Visual Studio Code, modelos `Autoescuela`, `Profesor`, `Alumno` y `Examen`, secuencia automática `SGE`, seguridad jerárquica `Gestor`/`Director`, vistas `form`/`tree`/`calendar` con `many2many_tags`, informes QWeb HTML/PDF y restricciones SQL `UNIQUE`).
+- [`practica3/UT03_Practica3_Ruben_Barrado.pdf`](practica3/UT03_Practica3_Ruben_Barrado.pdf): Documento final entregable en formato PDF.
+
+### Informes parciales
+- [`practica3/P3_Ubuntu.md`](practica3/P3_Ubuntu.md): Auditoría de servicios, verificación de `python3-openpyxl`, creación del esqueleto `scaffold` y comprobación de tablas y modelos en PostgreSQL sobre Ubuntu Server 24 LTS (`172.16.5.201`).
+- [`practica3/P3_Windows.md`](practica3/P3_Windows.md): Configuración de Visual Studio Code con Remote-SSH, despliegue del módulo `autoescuela`, perfil de empresa, vistas, informes QWeb y pruebas funcionales desde el cliente Windows 10.
+
+### Imágenes
+- [`practica3/imagenes_p3/`](practica3/imagenes_p3/): Capturas verificadas del entorno de desarrollo y del módulo `autoescuela` (12 archivos PNG, de `01_estado_servidor_addons.png` a `11_restricciones_sql.png`).
